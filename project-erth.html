@@ -59,6 +59,13 @@ a:hover .roll>span{transform:translateY(-27px)}
 
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
+
+/* performance */
+.track,.reel{will-change:transform}
+.panel,.logolayer{will-change:transform}
+.card{contain:paint}
+.mq.off .track{animation-play-state:paused}
+.js .pgrid:not([data-spread]) .proj{will-change:transform}
 </style>
 </head>
 <body>
@@ -91,7 +98,7 @@ html{scroll-behavior:smooth}
 
 <section class="wrap" style="padding-top: 72px">
 <div class="show a" style="--y: 48px; --d: 1.2s">
-<img src="assets/images/erth-showcase.jpg" alt="موقع إرث على شاشة كمبيوتر">
+<img decoding="async" src="assets/images/erth-showcase.jpg" alt="موقع إرث على شاشة كمبيوتر">
 <span class="lab" style="left: 32px">Web Design</span>
 <span class="lab" style="right: 32px">ESSAM GHANEM</span>
 </div>
@@ -107,8 +114,8 @@ html{scroll-behavior:smooth}
 <section id="more" class="wrap" style="padding-top: 112px">
 <h2 class="dsp a" style="margin: 0 0 32px; font-size: 40px; line-height: 52px; font-weight: 500">تصفح المشاريع الأخرى</h2>
 <div class="grid2">
-<a class="proj a" href="project-ironrol.html" style="--dl: .1s"><div class="thumb"><img src="assets/images/ironrol-laptop-lime-hero.jpg" alt="موقع IronRol على لاب توب" style="object-position: 50% 45%"></div><div class="cap"><div><div class="dsp" style="font-size: 20px; line-height: 28px; font-weight: 500">موقع IronRol</div><div style="font-weight: 300; color: #707070">موقع ويب</div></div><span class="view">عرض المشروع ↖</span></div></a>
-<a class="proj a" href="project-ash.html" style="--dl: .2s"><div class="thumb" style="background: linear-gradient(180deg, #c3cde0 0%, #e6e9f0 100%)"><img src="assets/images/ash-mockup-43.jpg" alt="موك أب ASH: موقع Ash Group على موبايلين"></div><div class="cap"><div><div class="dsp" style="font-size: 20px; line-height: 28px; font-weight: 500">Ash Group</div><div style="font-weight: 300; color: #707070">وكالة تسويق عقاري</div></div><span class="view">عرض المشروع ↖</span></div></a>
+<a class="proj a" href="project-ironrol.html" style="--dl: .1s"><div class="thumb"><img decoding="async" src="assets/images/ironrol-laptop-lime-hero.jpg" alt="موقع IronRol على لاب توب" style="object-position: 50% 45%"></div><div class="cap"><div><div class="dsp" style="font-size: 20px; line-height: 28px; font-weight: 500">موقع IronRol</div><div style="font-weight: 300; color: #707070">موقع ويب</div></div><span class="view">عرض المشروع ↖</span></div></a>
+<a class="proj a" href="project-ash.html" style="--dl: .2s"><div class="thumb" style="background: linear-gradient(180deg, #c3cde0 0%, #e6e9f0 100%)"><img decoding="async" src="assets/images/ash-mockup-43.jpg" alt="موك أب ASH: موقع Ash Group على موبايلين"></div><div class="cap"><div><div class="dsp" style="font-size: 20px; line-height: 28px; font-weight: 500">Ash Group</div><div style="font-weight: 300; color: #707070">وكالة تسويق عقاري</div></div><span class="view">عرض المشروع ↖</span></div></a>
 </div>
 </section>
 

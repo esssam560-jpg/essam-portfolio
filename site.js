@@ -78,6 +78,27 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeTickers);
   window.addEventListener('load', sizeTickers);
 
+  /* ---------- Decode images ahead of time, one at a time, while the browser is idle ---------- */
+  function warmImages() {
+    var imgs = Array.prototype.slice.call(document.images).filter(function (i) { return i.decode; });
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 60); };
+    (function next() {
+      var img = imgs.shift();
+      if (!img) return;
+      img.decode().catch(function () {}).then(function () { idle(next); });
+    })();
+  }
+  if (document.readyState === 'complete') setTimeout(warmImages, 800);
+  else window.addEventListener('load', function () { setTimeout(warmImages, 800); });
+
+  /* ---------- Pause marquees that are off screen ---------- */
+  if ('IntersectionObserver' in window) {
+    var mio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); });
+    }, { rootMargin: '100px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.mq'), function (m) { m.classList.add('off'); mio.observe(m); });
+  }
+
   /* ---------- Hero stage: three cards slide together ---------- */
   var reels = Array.prototype.slice.call(document.querySelectorAll('[data-reel]'));
   if (reels.length && !reduce) {
@@ -91,8 +112,14 @@
       });
     };
     apply(false);
+    var stageVisible = true;
+    var stage = document.querySelector('.stage');
+    if (stage && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { stageVisible = entries[0].isIntersecting; }).observe(stage);
+    }
     (function loop() {
       setTimeout(function () {
+        if (!stageVisible || document.hidden) { loop(); return; }
         pos += 1;
         apply(true);
         setTimeout(function () {
@@ -159,7 +186,9 @@
   }
 
   /* ---------- Smooth scrolling (1s, ease like Lenis) ---------- */
-  if (!reduce && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+  /* Custom wheel smoothing is off by default (native scrolling is lighter on weak devices).
+     Turn it on by adding the attribute data-smooth to the <html> tag. */
+  if (!reduce && !window.__noSmooth && document.documentElement.hasAttribute('data-smooth') && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
     var from = 0, to = 0, started = 0, running = false;
     var ease = function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); };
     var step = function () {
