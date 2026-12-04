@@ -43,7 +43,8 @@ a:hover .roll>span{transform:translateY(-27px)}
 .show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lab{position:absolute;top:28px;font:500 14px/1 Inter,sans-serif;letter-spacing:.02em;color:rgba(246,241,230,.78);direction:ltr}
 .vid{border-radius:32px;background:#1c2e24;padding:48px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.vid video{display:block;width:min(100%,460px);aspect-ratio:2/3;border-radius:22px;background:#121a15;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.show.sofa{aspect-ratio:1400/1943;max-width:640px;margin:0 auto}
+.vid video{display:block;width:100%;aspect-ratio:4/3;border-radius:22px;background:#121a15;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .proj{display:block}
 .thumb{aspect-ratio:4/3;border-radius:28px;border:1px solid #ebebeb;overflow:hidden}
@@ -114,8 +115,8 @@ html{scroll-behavior:auto}
 </section>
 
 <section class="wrap" style="padding-top: 72px">
-<div class="show a" style="--y: 48px; --d: 1.2s">
-<img decoding="async" src="assets/images/erth-showcase.jpg" alt="موقع إرث على شاشة كمبيوتر">
+<div class="show sofa a" style="--y: 48px; --d: 1.2s">
+<img decoding="async" src="assets/images/erth-sofa.jpg" alt="موقع إرث على شاشة موبايل">
 <span class="lab" style="left: 32px">Web Design</span>
 <span class="lab" style="right: 32px">ESSAM GHANEM</span>
 </div>
@@ -123,7 +124,7 @@ html{scroll-behavior:auto}
 
 <section id="video" class="wrap" style="padding-top: 24px">
 <div class="vid a" style="--y: 40px; --d: 1.2s">
-<video src="assets/video/erth-mockup.mp4" poster="assets/images/erth-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="عرض فيديو لصفحات موقع إرث"></video>
+<video src="assets/video/erth-site.mp4" poster="assets/images/erth-video-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="عرض فيديو لصفحات موقع إرث"></video>
 <span style="font-size: 14px; color: rgba(246,241,230,.75)">عرض صفحات الموقع</span>
 </div>
 </section>
